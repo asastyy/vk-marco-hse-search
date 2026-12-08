@@ -1,0 +1,5 @@
+{
+  "test_n": 2000,
+  "candidate_pairs": 63546,
+  "e5_rrf_weight": 0.7
+}

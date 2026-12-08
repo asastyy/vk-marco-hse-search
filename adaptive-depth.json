@@ -1,0 +1,38 @@
+{
+  "queries": {
+    "dev": 2135,
+    "audit": 2168
+  },
+  "oracle": {
+    "fixed15": {
+      "dev": 0.8328694951103358,
+      "audit": 0.8330068919715736,
+      "audit_calls": 32333
+    },
+    "fixed24": {
+      "dev": 0.939185016189486,
+      "audit": 0.9389781088986094,
+      "audit_calls": 49733
+    },
+    "adaptive": {
+      "gate": "band",
+      "percentile": 60,
+      "threshold": -0.12006234725075829,
+      "dev": 0.8783871414516519,
+      "dev_calls": 39180,
+      "audit": {
+        "ndcg10": 0.879646877997406,
+        "ci95": [
+          0.04290091409294196,
+          0.05078048450359095
+        ],
+        "wins": 662,
+        "losses": 0,
+        "delta_vs_fixed15": 0.04663998602583226
+      },
+      "audit_calls": 39989,
+      "audit_expanded": 863,
+      "random_equal_cost_audit": 0.8796342274194694
+    }
+  }
+}

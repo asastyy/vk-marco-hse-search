@@ -1,0 +1,194 @@
+{
+  "split_counts": {
+    "dev": 2135,
+    "fit": 10240,
+    "audit": 2168
+  },
+  "train_excluded_exact_eval_matches": 0,
+  "train_pairs": 460030,
+  "test_pairs": 63546,
+  "corpus_documents": 1258656,
+  "bm25f_parameters": {
+    "k1": 2.0,
+    "body_b": 0.25,
+    "title_weight": 8.0
+  },
+  "selected": "Weighted passage 50/50",
+  "lexical_selected": "LambdaRank + passages",
+  "neural": {
+    "shortlist_depth": 24,
+    "device": "cuda",
+    "runtime_seconds": 2153.4130517539998,
+    "dev_grid": {
+      "Neural lead w=0.25": 0.6132210132277245,
+      "Neural lead w=0.5": 0.6288172151381574,
+      "Neural lead w=0.75": 0.6397558174656582,
+      "Neural lead w=1.0": 0.6444564372720971,
+      "Neural passage w=0.25": 0.612985330026586,
+      "Neural passage w=0.5": 0.629582154743598,
+      "Neural passage w=0.75": 0.6426200752700739,
+      "Neural passage w=1.0": 0.6480544129285214
+    }
+  },
+  "iterations": {
+    "LambdaRank": 350,
+    "LambdaRank + passages": 100
+  },
+  "results": {
+    "BM25F": {
+      "dev_ndcg10": 0.5925064628589298,
+      "audit": {
+        "ndcg10": 0.5950777212738959,
+        "delta_vs_bm25f": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "LambdaRank": {
+      "dev_ndcg10": 0.5962213653751289,
+      "audit": {
+        "ndcg10": 0.5980293905004368,
+        "delta_vs_bm25f": 0.0029516692265410148,
+        "ci95": [
+          -0.0011678561427454271,
+          0.006969319121815772
+        ],
+        "wins": 1031,
+        "losses": 999
+      }
+    },
+    "LambdaRank + passages": {
+      "dev_ndcg10": 0.600095982864267,
+      "audit": {
+        "ndcg10": 0.6026354200722847,
+        "delta_vs_bm25f": 0.007557698798388908,
+        "ci95": [
+          0.0035478805657471997,
+          0.011540409453277507
+        ],
+        "wins": 1094,
+        "losses": 946
+      }
+    },
+    "Neural lead w=1.0": {
+      "dev_ndcg10": 0.6444564372720971,
+      "audit": {
+        "ndcg10": 0.647315005779419,
+        "delta_vs_bm25f": 0.05223728450552322,
+        "ci95": [
+          0.04602602761177598,
+          0.05822042816152553
+        ],
+        "wins": 1336,
+        "losses": 757
+      }
+    },
+    "Neural passage w=1.0": {
+      "dev_ndcg10": 0.6480544129285214,
+      "audit": {
+        "ndcg10": 0.6484785122155462,
+        "delta_vs_bm25f": 0.05340079094165028,
+        "ci95": [
+          0.04712039548513974,
+          0.05945608197913028
+        ],
+        "wins": 1355,
+        "losses": 734
+      }
+    },
+    "Weighted passage 50/50": {
+      "dev_ndcg10": 0.647409008722585,
+      "audit": {
+        "ndcg10": 0.649350419082627,
+        "delta_vs_bm25f": 0.05427269780873124,
+        "ci95": [
+          0.048021388713200615,
+          0.06027412422023112
+        ],
+        "wins": 1356,
+        "losses": 730
+      }
+    }
+  },
+  "dev_grid": {
+    "BM25F": 0.5925064628589298,
+    "LambdaRank": 0.5962213653751289,
+    "LambdaRank + passages": 0.600095982864267,
+    "BM25F + LambdaRank (0.25)": 0.5961524761516193,
+    "BM25F + LambdaRank (0.5)": 0.5963928998020217,
+    "BM25F + LambdaRank (0.75)": 0.5966690197478074,
+    "BM25F + LambdaRank + passages (0.25)": 0.5978347017872611,
+    "BM25F + LambdaRank + passages (0.5)": 0.5996031845314878,
+    "BM25F + LambdaRank + passages (0.75)": 0.5989242983484635
+  },
+  "selected_audit_slices": {
+    "long_queries": {
+      "queries": 2013,
+      "ndcg10": 0.6492203713239291,
+      "delta_vs_bm25f": 0.05502054345017445,
+      "ci95": [
+        0.04913148399333254,
+        0.061208251885978275
+      ],
+      "wins": 1260,
+      "losses": 676
+    },
+    "no_candidate_seen_in_fit": {
+      "queries": 1651,
+      "ndcg10": 0.6522029767615632,
+      "delta_vs_bm25f": 0.053185131039032135,
+      "ci95": [
+        0.04634363281156921,
+        0.06037538962958717
+      ],
+      "wins": 1031,
+      "losses": 561
+    },
+    "short_queries": {
+      "queries": 155,
+      "ndcg10": 0.6510393619101057,
+      "delta_vs_bm25f": 0.0445603540911495,
+      "ci95": [
+        0.020907958883185373,
+        0.06874234083398137
+      ],
+      "wins": 96,
+      "losses": 54
+    }
+  },
+  "label_counts": {
+    "dev": [
+      2831,
+      35876,
+      20437,
+      8719
+    ],
+    "fit": [
+      13621,
+      173579,
+      95542,
+      40801
+    ],
+    "audit": [
+      2762,
+      37261,
+      20193,
+      8408
+    ]
+  },
+  "passage_ablation": {
+    "ndcg10": 0.6026354200722847,
+    "ci95": [
+      0.0010067799928575466,
+      0.008387349129845767
+    ],
+    "wins": 1053,
+    "losses": 985,
+    "delta_vs_lambdarank": 0.004606029571847895
+  },
+  "wall_seconds": 4900.184299043
+}

@@ -1,0 +1,28 @@
+{
+  "confirmation": false,
+  "selected": "semantic",
+  "dev_queries": 200,
+  "audit_queries": 400,
+  "dev_ndcg10": {
+    "lexical": 0.6609848171575099,
+    "semantic": 0.6622136733801213,
+    "complementary": 0.6613032254232049
+  },
+  "audit_control_ndcg10": 0.6564650590722328,
+  "selected_audit": {
+    "ndcg10": 0.6541644712860392,
+    "ci95": [
+      -0.008279345273545359,
+      0.0038136365131386635
+    ],
+    "wins": 177,
+    "losses": 176,
+    "delta_vs_lexical_passage": -0.0023005877861936117
+  },
+  "documents": 18981,
+  "wall_seconds": 870.986391622,
+  "e5_windows": 128740,
+  "bge_pairs": 58165,
+  "e5_seconds": 86.6701629170008,
+  "bge_seconds": 534.8453739529991
+}

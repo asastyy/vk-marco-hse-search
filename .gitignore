@@ -1,0 +1,13 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env*
+.kaggle/
+**/kaggle.json
+data/
+weights*/
+.cache/
+*.safetensors
+*.npz
+*.log
+.DS_Store

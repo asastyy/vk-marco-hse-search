@@ -1,0 +1,171 @@
+{
+  "split_counts": {
+    "dev": 2135,
+    "fit": 10240,
+    "audit": 2168
+  },
+  "train_excluded_exact_eval_matches": 0,
+  "train_pairs": 460030,
+  "test_pairs": 63546,
+  "corpus_documents": 1258656,
+  "bm25f_parameters": {
+    "k1": 2.0,
+    "body_b": 0.25,
+    "title_weight": 8.0
+  },
+  "selected": "Neural passage w=1.0",
+  "lexical_selected": "LambdaRank + passages",
+  "neural": {
+    "shortlist_depth": 15,
+    "device": "cuda",
+    "runtime_seconds": 1016.6672278850001,
+    "dev_grid": {
+      "Neural lead w=0.25": 0.607382136864165,
+      "Neural lead w=0.5": 0.6163346628020998,
+      "Neural lead w=0.75": 0.6237780389220006,
+      "Neural lead w=1.0": 0.6258311751127391,
+      "Neural passage w=0.25": 0.6075556381214402,
+      "Neural passage w=0.5": 0.6170955707119695,
+      "Neural passage w=0.75": 0.6252445964807617,
+      "Neural passage w=1.0": 0.6278351599358808
+    }
+  },
+  "iterations": {
+    "LambdaRank": 350,
+    "LambdaRank + passages": 100
+  },
+  "results": {
+    "BM25F": {
+      "dev_ndcg10": 0.5925064628589298,
+      "audit": {
+        "ndcg10": 0.5950777212738959,
+        "delta_vs_bm25f": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "LambdaRank": {
+      "dev_ndcg10": 0.5962213653751289,
+      "audit": {
+        "ndcg10": 0.5980293905004368,
+        "delta_vs_bm25f": 0.0029516692265410148,
+        "ci95": [
+          -0.0011678561427454271,
+          0.006969319121815772
+        ],
+        "wins": 1031,
+        "losses": 999
+      }
+    },
+    "LambdaRank + passages": {
+      "dev_ndcg10": 0.600095982864267,
+      "audit": {
+        "ndcg10": 0.6026354200722847,
+        "delta_vs_bm25f": 0.007557698798388908,
+        "ci95": [
+          0.0035478805657471997,
+          0.011540409453277507
+        ],
+        "wins": 1094,
+        "losses": 946
+      }
+    },
+    "Neural lead w=1.0": {
+      "dev_ndcg10": 0.6258311751127391,
+      "audit": {
+        "ndcg10": 0.6308301442018341,
+        "delta_vs_bm25f": 0.035752422927938274,
+        "ci95": [
+          0.03005393441474447,
+          0.0414726177188806
+        ],
+        "wins": 1250,
+        "losses": 834
+      }
+    },
+    "Neural passage w=1.0": {
+      "dev_ndcg10": 0.6278351599358808,
+      "audit": {
+        "ndcg10": 0.6321057094377021,
+        "delta_vs_bm25f": 0.03702798816380616,
+        "ci95": [
+          0.03150700427813115,
+          0.04260172556113978
+        ],
+        "wins": 1255,
+        "losses": 823
+      }
+    }
+  },
+  "dev_grid": {
+    "BM25F": 0.5925064628589298,
+    "LambdaRank": 0.5962213653751289,
+    "LambdaRank + passages": 0.600095982864267,
+    "BM25F + LambdaRank (0.25)": 0.5961524761516193,
+    "BM25F + LambdaRank (0.5)": 0.5963928998020217,
+    "BM25F + LambdaRank (0.75)": 0.5966690197478074,
+    "BM25F + LambdaRank + passages (0.25)": 0.5978347017872611,
+    "BM25F + LambdaRank + passages (0.5)": 0.5996031845314878,
+    "BM25F + LambdaRank + passages (0.75)": 0.5989242983484635
+  },
+  "selected_audit_slices": {
+    "long_queries": {
+      "queries": 2013,
+      "ndcg10": 0.6310182216596867,
+      "delta_vs_bm25f": 0.036818393785932185,
+      "ci95": [
+        0.03122952029878185,
+        0.042347843418649056
+      ],
+      "wins": 1158,
+      "losses": 770
+    },
+    "no_candidate_seen_in_fit": {
+      "queries": 1651,
+      "ndcg10": 0.6370704695955032,
+      "delta_vs_bm25f": 0.03805262387297199,
+      "ci95": [
+        0.03172263505510098,
+        0.044494453129595955
+      ],
+      "wins": 962,
+      "losses": 621
+    },
+    "short_queries": {
+      "queries": 155,
+      "ndcg10": 0.6462290184515385,
+      "delta_vs_bm25f": 0.039750010632582294,
+      "ci95": [
+        0.01780928636655404,
+        0.062440272877912255
+      ],
+      "wins": 97,
+      "losses": 53
+    }
+  },
+  "label_counts": {
+    "dev": [
+      2831,
+      35876,
+      20437,
+      8719
+    ],
+    "fit": [
+      13621,
+      173579,
+      95542,
+      40801
+    ],
+    "audit": [
+      2762,
+      37261,
+      20193,
+      8408
+    ]
+  },
+  "wall_seconds": 3794.37686829
+}

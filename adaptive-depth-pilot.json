@@ -1,0 +1,70 @@
+{
+  "queries": {
+    "dev": 120,
+    "audit": 120
+  },
+  "oracle": {
+    "fixed15": {
+      "dev": 0.8456620675632434,
+      "audit": 0.8121004777271474,
+      "audit_calls": 1795
+    },
+    "fixed24": {
+      "dev": 0.9427448146774019,
+      "audit": 0.9339879305726999,
+      "audit_calls": 2777
+    },
+    "adaptive": {
+      "gate": "disagreement",
+      "percentile": 60,
+      "threshold": 0.2666666666666667,
+      "dev": 0.8864693816364732,
+      "dev_calls": 2199,
+      "audit": {
+        "ndcg10": 0.8740246899651762,
+        "ci95": [
+          0.04147634799798133,
+          0.08344939311970331
+        ],
+        "wins": 39,
+        "losses": 0,
+        "delta_vs_fixed15": 0.061924212238028874
+      },
+      "audit_calls": 2235,
+      "audit_expanded": 49,
+      "random_equal_cost_audit": 0.8667140003870689
+    }
+  },
+  "neural": {
+    "fixed15": {
+      "dev": 0.6366344965325292,
+      "audit": 0.6013463685349669,
+      "audit_calls": 1795
+    },
+    "fixed24": {
+      "dev": 0.6370367424884231,
+      "audit": 0.6172485785393828,
+      "audit_calls": 2777
+    },
+    "adaptive": {
+      "gate": "disagreement",
+      "percentile": 60,
+      "threshold": 0.2666666666666667,
+      "dev": 0.6380540343461251,
+      "dev_calls": 2199,
+      "audit": {
+        "ndcg10": 0.6075521719322303,
+        "ci95": [
+          -0.0017238318855518698,
+          0.015350131063141878
+        ],
+        "wins": 25,
+        "losses": 18,
+        "delta_vs_fixed15": 0.006205803397263519
+      },
+      "audit_calls": 2235,
+      "audit_expanded": 49,
+      "random_equal_cost_audit": 0.608471595013524
+    }
+  }
+}
