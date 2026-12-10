@@ -143,7 +143,7 @@ python scripts/check_submission.py DATA submission-bge-top24.csv
 
 Выбранный по dev вариант: ['all', 0.5, 0.0]. Парный 95% интервал разницы с контролем [+0.00290, +0.00717].
 
-CSV [submission-bge-depth.csv](../submissions/submission-bge-depth.csv) соответствует выбранной по dev конфигурации.
+CSV [FINAL_BEST_SUBMISSION.csv](../submissions/FINAL_BEST_SUBMISSION.csv) соответствует выбранной по dev конфигурации.
 
 ## Qwen3-Reranker
 
