@@ -24,12 +24,12 @@
 
 ## Входные массивы для экспериментов со смешиванием
 
-Для Fusion BGE + Qwen используйте `idf.npz`. Для BGE + E5 нужны также `signals.npz`. Оба файла создаёт [prepare_experiment_inputs.py](../prepare_experiment_inputs.py). `CACHE` указывает на кэш статистик, созданный `solution.py` из того же набора данных. Для второго массива сначала сохраните оценки E5 из подтверждающего запуска.
+Для Fusion BGE + Qwen используйте `idf.npz`. Для BGE + E5 нужны также `signals.npz`. Оба файла создаёт [prepare_experiment_inputs.py](../scripts/prepare_experiment_inputs.py). `CACHE` указывает на кэш статистик, созданный `solution.py` из того же набора данных. Для второго массива сначала сохраните оценки E5 из подтверждающего запуска.
 
 ```bash
-python dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-confirmation.json \
-  --confirm-pilot dense-pilot.json --scores dense-scores.npz
-python prepare_experiment_inputs.py "$DATA" "$CACHE" prepared-inputs --dense-scores dense-scores.npz
+python scripts/dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-confirmation.json \
+  --confirm-pilot results/dense-pilot.json --scores dense-scores.npz
+python scripts/prepare_experiment_inputs.py "$DATA" "$CACHE" prepared-inputs --dense-scores dense-scores.npz
 ```
 
 Укажите абсолютный путь к `prepared-inputs` в `VK_MARCO_INPUTS` при запуске этих ноутбуков. Ноутбук Passage Confirmation использует `prepared.npz` из прогона предварительной подготовки. Его можно создать командой `python solution.py --bge-depth "$DATA" --prepare-output prepared.npz`.

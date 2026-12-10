@@ -28,7 +28,7 @@
 
 В пилоте 15,968 пар и 15,947 уникальных документов. Выбран вес E5 0.7. Разница смеси с BM25F составила +0,04205 nDCG@10, 95% парный bootstrap-интервал [+0,02651, +0,05798]. Сравнение относится к семантическому ретриву на малой выборке. Оценку влияния E5 на BGE этот пилот не даёт.
 
-![Полная валидация ранкеров и отдельная выборка для E5](retrieval-stages.png)
+![Полная валидация ранкеров и отдельная выборка для E5](figures/retrieval-stages.png)
 
 ## Переранжирование
 
@@ -36,15 +36,15 @@
 
 ## Воспроизведение
 
-Создайте кэш статистик по инструкции в [README](README.md). Передайте полученный файл NPZ в переменной CACHE.
+Создайте кэш статистик по инструкции в [README](../README.md). Передайте полученный файл NPZ в переменной CACHE.
 
-    python relative_ranker.py "$DATA" "$CACHE" relative-retrieval.json
+    python scripts/relative_ranker.py "$DATA" "$CACHE" relative-retrieval.json
     python -m pip install -r requirements-neural.txt
     hf download intfloat/multilingual-e5-small config.json model.safetensors tokenizer.json tokenizer_config.json special_tokens_map.json --revision 614241f622f53c4eeff9890bdc4f31cfecc418b3 --local-dir weights-e5
-    python dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-pilot.json --device cpu
-    python dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-confirmation.json --confirm-pilot dense-pilot.json
-    python dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-test.json --confirm-pilot dense-pilot.json --test-submission submission-bm25f-e5.csv
-    python check_submission.py "$DATA" submission-bm25f-e5.csv
+    python scripts/dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-pilot.json --device cpu
+    python scripts/dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-confirmation.json --confirm-pilot dense-pilot.json
+    python scripts/dense_pilot.py "$DATA" "$CACHE" weights-e5 dense-test.json --confirm-pilot dense-pilot.json --test-submission submission-bm25f-e5.csv
+    python scripts/check_submission.py "$DATA" submission-bm25f-e5.csv
 
 Совпадающие нормализованные тексты группируются при разбиении. Проверка нашла ноль пересечений audit с fit + dev и test с размеченными запросами по точному нормализованному тексту, мультимножеству токенов и мультимножеству стемов. Оценки скрытой части соревнования не используются. Audit многократно использовался для сравнения вариантов, поэтому окончательную независимую оценку даёт скрытая часть соревнования.
 
@@ -57,8 +57,8 @@
 Условие расширения эксперимента установлено до просмотра результатов. Нижняя граница парного 95% интервала для разницы с BGE должна быть выше нуля. Независимое подтверждение проходит на 1 868 оставшихся audit-запросах с уже зафиксированным весом. В приватном полном режиме с подготовленным отчётом пилота проверяется выбранный вес. При прямом полном запуске вес выбирается на 200 dev-запросах и оценивается на всех 2 168 audit-запросах. Тестовый CSV использует только выбранный на dev вес.
 
     python solution.py --bge-depth "$DATA" --prepare-output prepared.npz
-    python fusion_pilot.py "$DATA" prepared.npz weights-bge weights-qwen fusion-pilot.json
-    python fusion_pilot.py "$DATA" prepared.npz weights-bge weights-qwen fusion-full.json --full --pilot-config fusion-pilot.json --submission submission-fusion.csv
+    python scripts/fusion_pilot.py "$DATA" prepared.npz weights-bge weights-qwen fusion-pilot.json
+    python scripts/fusion_pilot.py "$DATA" prepared.npz weights-bge weights-qwen fusion-full.json --full --pilot-config fusion-pilot.json --submission submission-fusion.csv
 
 [Приватный пилот Kaggle](https://www.kaggle.com/code/asastii/vk-marco-bge-qwen-pilot-private) · [Ревизия Qwen](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B/tree/e61197ed45024b0ed8a2d74b80b4d909f1255473)
 
@@ -68,8 +68,8 @@
 
 Вариант выбирается на 200 dev-запросах. На 400 audit-запросах сравниваются оценки выбранного варианта и контроля по одинаковым кандидатам. Эти 400 запросов исключают подвыборки предыдущих малых пилотов. Для подтверждения предусмотрен отдельный запуск на оставшихся 1 068 audit-запросах с закреплённым выбором. Используем только исходные тексты, признаки и разметку соревнования.
 
-    python passage_evidence.py "$DATA" prepared.npz weights-bge weights-e5 passage-evidence.json
-    python passage_evidence.py "$DATA" prepared.npz weights-bge weights-e5 passage-confirmation.json --confirm passage-evidence.json
+    python scripts/passage_evidence.py "$DATA" prepared.npz weights-bge weights-e5 passage-evidence.json
+    python scripts/passage_evidence.py "$DATA" prepared.npz weights-bge weights-e5 passage-confirmation.json --confirm passage-evidence.json
 
 Файл prepared.npz создаётся командой подготовки из раздела про BGE и Qwen.
 

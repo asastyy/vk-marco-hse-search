@@ -7,7 +7,7 @@
 
 ## Итоговое решение
 
-**BGE по всем кандидатам** набрал **0,65008 nDCG@10 на публичном Kaggle**, сабмит `59431720`. На локальном audit из 2 168 запросов результат **0,65442**. Повторные запуски на T4 и L4 дали одинаковый CSV из 63 546 строк. В репозитории есть [отправленный CSV](submission-bge-depth.csv), [снимок кода прогона](reproduction/submitted-bge/README.md), [ноутбуки](notebooks/README.md) и [слайды защиты](defense.pptx).
+**BGE по всем кандидатам** набрал **0,65008 nDCG@10 на публичном Kaggle**, сабмит `59431720`. На локальном audit из 2 168 запросов результат **0,65442**. Повторные запуски на T4 и L4 дали одинаковый CSV из 63 546 строк. В репозитории есть [отправленный CSV](submissions/submission-bge-depth.csv), [снимок кода прогона](reproduction/submitted-bge/README.md), [ноутбуки](notebooks/README.md) и [слайды защиты](slides/defense.pptx).
 
 | Эксперимент | Что получилось |
 |---|---|
@@ -21,7 +21,7 @@
 | Расширенная проверка окон E5 | 1 068 audit-запросов, 0,65702 → 0,65985. Парный прирост +0,00284, 95% интервал [−0,00099; +0,00659]. |
 
 
-Оценки следует сравнивать внутри одной строки, где указана общая выборка. Для воспроизведения нужны исходные данные соревнования и закреплённые веса. Отчёты и команды собраны в [HYBRID_RETRIEVAL.md](HYBRID_RETRIEVAL.md), [ADAPTIVE_DEPTH.md](ADAPTIVE_DEPTH.md) и [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md).
+Оценки следует сравнивать внутри одной строки, где указана общая выборка. Для воспроизведения нужны исходные данные соревнования и закреплённые веса. Отчёты и команды собраны в [HYBRID_RETRIEVAL.md](reports/HYBRID_RETRIEVAL.md), [ADAPTIVE_DEPTH.md](reports/ADAPTIVE_DEPTH.md) и [ERROR_ANALYSIS.md](reports/ERROR_ANALYSIS.md).
 
 ## Результаты
 
@@ -36,7 +36,21 @@
 | BGE · тот же взвешенный фрагмент, top-24 | 0,6474 | 0,6494 |
 | BGE · все кандидаты, взвешенный фрагмент 50/50 | 0,6515 | **0,6544** |
 
-Прирост к BM25F на audit составил +0,0076 с парным 95% интервалом [+0,0035, +0,0115]. Добавление признаков фрагмента к LambdaRank дало +0,0046 [+0,0010, +0,0084]. MiniLM с выбранным фрагментом улучшила локальный BM25F на +0,0370 [+0,0315, +0,0426]. Публичный результат отправленного MiniLM top-15 — **0,62738**. Для BGE приведена офлайн-оценка. Настройки и парные сравнения приведены в [отчёте по расширенным экспериментам](ADAPTIVE_DEPTH.md).
+Прирост к BM25F на audit составил +0,0076 с парным 95% интервалом [+0,0035, +0,0115]. Добавление признаков фрагмента к LambdaRank дало +0,0046 [+0,0010, +0,0084]. MiniLM с выбранным фрагментом улучшила локальный BM25F на +0,0370 [+0,0315, +0,0426]. Публичный результат отправленного MiniLM top-15 — **0,62738**. Для BGE приведена офлайн-оценка. Настройки и парные сравнения приведены в [отчёте по расширенным экспериментам](reports/ADAPTIVE_DEPTH.md).
+
+## Структура репозитория
+
+| Папка | Содержание |
+|---|---|
+| [scripts/](scripts/) | Ранжирование, валидация и подготовка входов |
+| [notebooks/](notebooks/) | Ноутбуки экспериментов Kaggle |
+| [reports/](reports/) | Анализ экспериментов и графики |
+| [results/](results/) | Метрики и параметры прогонов в JSON |
+| [reproduction/](reproduction/) | Снимок кода отправленного BGE |
+| [submissions/](submissions/) | Отправленный CSV |
+| [slides/](slides/) | Презентация защиты |
+
+Команды ниже выполняются из корня репозитория.
 
 ## Воспроизведение
 
@@ -49,7 +63,7 @@ python -m pip install -r requirements.txt
 kaggle competitions download -c search-project-vk-ir-hse-fall-2026 -p data
 DATA=data/search-project-vk-ir-hse-fall-2026.zip
 python -u solution.py "$DATA" --submission_file submission.csv --report results.json --cache .cache --threads 4
-python check_submission.py "$DATA" submission.csv
+python scripts/check_submission.py "$DATA" submission.csv
 ```
 
 Вместо ZIP можно передать папку с шестью файлами соревнования. Скрипт читает корпус построчно и сохраняет только статистики для пар запрос–документ. Распаковывать корпус размером 16,8 ГБ на диск не требуется. Без `--cache` статистики собираются с нуля. Кэш привязан к входным файлам, версии NumPy и коду извлечения признаков.
@@ -69,7 +83,7 @@ hf download cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 \
 python -u solution.py "$DATA" --submission_file submission-neural.csv \
   --report results-neural.json --cache .cache --threads 4 \
   --neural_weights weights --neural_device cuda --neural_batch_size 64
-python check_submission.py "$DATA" submission-neural.csv
+python scripts/check_submission.py "$DATA" submission-neural.csv
 ```
 
 [Карточка открытой модели MiniLM](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/1427fd652930e4ba29e8149678df786c240d8825). Модель применяется в замороженном виде. Обучение LambdaRank использует разметку из соревнования.
@@ -86,10 +100,10 @@ hf download BAAI/bge-reranker-v2-m3 \
   --revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e --local-dir weights-bge
 python -u solution.py --bge-depth "$DATA" --weights weights-bge \
   --submission submission-bge-depth.csv --report results-bge-depth.json
-python check_submission.py "$DATA" submission-bge-depth.csv
+python scripts/check_submission.py "$DATA" submission-bge-depth.csv
 ```
 
-[Лексические признаки и семантическая абляция](HYBRID_RETRIEVAL.md).
+[Лексические признаки и семантическая абляция](reports/HYBRID_RETRIEVAL.md).
 
 
 ## Метод

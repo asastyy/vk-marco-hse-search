@@ -5,8 +5,8 @@
 ```bash
 python -u reproduction/submitted-bge/bge_depth.py "$DATA" --weights weights-bge \
   --submission reproduced-bge.csv --report reproduced-bge.json
-python check_submission.py "$DATA" reproduced-bge.csv
-shasum -a 256 reproduced-bge.csv submission-bge-depth.csv
+python scripts/check_submission.py "$DATA" reproduced-bge.csv
+shasum -a 256 reproduced-bge.csv submissions/submission-bge-depth.csv
 ```
 
 Ожидаемый SHA-256 CSV: `e131deac7e2c90d0fdcd835e3e3acd02141380d922a19676246a91db6b350d0d`.

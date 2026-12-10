@@ -16,8 +16,8 @@ MiniLM получает 24 кандидата, если оценки LambdaRank 
 [Приватный GPU-прогон](https://www.kaggle.com/code/asastii/vk-marco-adaptive-depth-private)
 
 ```bash
-python adaptive_depth.py DATA --report adaptive-depth.json
-python adaptive_depth.py DATA --weights weights --device cuda --report adaptive-depth-neural.json
+python scripts/adaptive_depth.py DATA --report adaptive-depth.json
+python scripts/adaptive_depth.py DATA --weights weights --device cuda --report adaptive-depth-neural.json
 ```
 
 ## Обученный селектор: диагностика потолка
@@ -30,7 +30,7 @@ python adaptive_depth.py DATA --weights weights --device cuda --report adaptive-
 
 ```bash
 python -m pip install scikit-learn==1.6.1
-python adaptive_depth_learned.py DATA --cache .cache --report adaptive-depth-learned-oracle.json
+python scripts/adaptive_depth_learned.py DATA --cache .cache --report adaptive-depth-learned-oracle.json
 ```
 
 ## Локальный пилот MiniLM
@@ -60,7 +60,7 @@ python adaptive_depth_learned.py DATA --cache .cache --report adaptive-depth-lea
 python solution.py DATA --neural_weights weights --neural_device cuda --neural_depth 24 \
   --fixed_passage --weighted_passage_ablation \
   --submission_file submission-top24.csv --report report-top24-weighted.json
-python check_submission.py DATA submission-top24.csv
+python scripts/check_submission.py DATA submission-top24.csv
 ```
 
 [Приватный ноутбук Kaggle](https://www.kaggle.com/code/asastii/vk-marco-top24-weighted-private)
@@ -69,7 +69,7 @@ python check_submission.py DATA submission-top24.csv
 
 Для запросов, в которых словарь распознаёт название платформы, проверено точное совпадение домена или его поддомена. Бонус за совпадение добавляется к нормированному скору LambdaRank с фрагментами. Вес выбирается на dev. На audit оценивались и срез с платформами, и все запросы. Этот результат относится к лексическому этапу. Признак не входит в CSV top-24.
 
-На 21 audit-запросе с распознанной платформой nDCG@10 поднялся с 0,55789 до 0,65993 (+0,10204, 95% интервал [+0,05567, +0,15252]). На полном audit — с 0,60264 до 0,60362 (+0,00099). Настроенный на dev бонус 0,8 лежит на границе проверенной сетки. Малый размер среза и крайнее значение настройки ограничивают перенос результата. [Числа эксперимента](platform-ablation.json)
+На 21 audit-запросе с распознанной платформой nDCG@10 поднялся с 0,55789 до 0,65993 (+0,10204, 95% интервал [+0,05567, +0,15252]). На полном audit — с 0,60264 до 0,60362 (+0,00099). Настроенный на dev бонус 0,8 лежит на границе проверенной сетки. Малый размер среза и крайнее значение настройки ограничивают перенос результата. [Числа эксперимента](../results/platform-ablation.json)
 
 ## Результаты приватного прогона top-24
 
@@ -95,7 +95,7 @@ python check_submission.py DATA submission-top24.csv
 Для воспроизведения используется ревизия MiniLM из README и BGE `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`. В обоих каталогах должны быть конфигурация, токенизатор и `model.safetensors`.
 
 ```bash
-python bge_ablation.py DATA --minilm weights --bge weights-bge \
+python scripts/bge_ablation.py DATA --minilm weights --bge weights-bge \
   --device cuda --batch-size 32 --report bge-top24.json
 ```
 
@@ -114,7 +114,7 @@ python bge_ablation.py DATA --minilm weights --bge weights-bge \
 python solution.py DATA --neural_weights weights-bge --neural_device cuda \
   --neural_depth 24 --neural_batch_size 32 --fixed_weighted_passage --neural_fp16 \
   --submission_file submission-bge-top24.csv --report report-bge-submission.json
-python check_submission.py DATA submission-bge-top24.csv
+python scripts/check_submission.py DATA submission-bge-top24.csv
 ```
 
 [Приватная генерация CSV BGE](https://www.kaggle.com/code/asastii/vk-marco-bge-submission-private)
@@ -143,7 +143,7 @@ python check_submission.py DATA submission-bge-top24.csv
 
 Выбранный по dev вариант: ['all', 0.5, 0.0]. Парный 95% интервал разницы с контролем [+0.00290, +0.00717].
 
-CSV [submission-bge-depth.csv](submission-bge-depth.csv) соответствует выбранной по dev конфигурации.
+CSV [submission-bge-depth.csv](../submissions/submission-bge-depth.csv) соответствует выбранной по dev конфигурации.
 
 ## Qwen3-Reranker
 
