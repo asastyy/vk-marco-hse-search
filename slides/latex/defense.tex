@@ -1,0 +1,124 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\IfFontExistsTF{DejaVu Sans}{\setmainfont{DejaVu Sans}\setsansfont{DejaVu Sans}}{\setmainfont{Arial}\setsansfont{Arial}}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\input{metrics.tex}
+\definecolor{ink}{HTML}{141417}
+\definecolor{blue}{HTML}{0057B8}
+\definecolor{muted}{HTML}{535462}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\newcommand{\metricaccent}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hint}[1]{\par\smallskip{\small\color{muted}#1}}
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\Huge\bfseries Переранжирование\\ веб-выдачи VK MARCO\par}
+\bigskip
+Анастасия Сергеева · НИУ ВШЭ
+\hint{Финальный проект по информационному поиску}
+\vfill
+\end{frame}
+
+\begin{frame}{Задача и проверка}
+Переставляем выданных кандидатов, чтобы релевантные документы поднимались в первую десятку. Метрика — \metricaccent{nDCG@10}.
+\bigskip
+
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Выборка & Запросы & Назначение \\
+\midrule
+fit & 10\,240 & Обучение LambdaRank \\
+dev & 2\,135 & Выбор конфигурации \\
+audit & 2\,168 & Локальное сравнение \\
+\bottomrule
+\end{tabular}
+\hint{Одинаковый нормализованный текст запроса остаётся в одном разбиении. Разметка — только из файлов соревнования.}
+\end{frame}
+
+\begin{frame}{Что видит модель}
+{\large\bfseries BM25F $\rightarrow$ LambdaRank $\rightarrow$ BGE}
+\bigskip
+
+BM25F и признаки совпадений дают лексический порядок. В финальном варианте BGE оценивает \metricaccent{всех кандидатов}; лексический порядок разрешает равенства.
+\bigskip
+
+Для каждого документа BGE сравнивает запрос с началом страницы и отдельным фрагментом. Фрагмент выбираем по редким словам, числам и биграммам. Усредняем две оценки поровну.
+\hint{URL используется как текстовый признак LambdaRank. BGE получает заголовок и текст.}
+\end{frame}
+
+\begin{frame}{Самый надёжный прирост дал полный список}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Вариант & nDCG@10 \\
+\midrule
+BM25F & \BMScore \\
+LambdaRank с признаками фрагментов & \LTRScore \\
+BGE top-24 & \DepthSmall \\
+BGE top-32 & \DepthMid \\
+BGE на всех кандидатах & \metricaccent{\DepthAll} \\
+\bottomrule
+\end{tabular}
+\bigskip
+
+\metricaccent{\DepthGain} к BGE top-24.\quad 95\% интервал [+0,00290; +0,00717].
+\hint{Один audit из 2\,168 запросов. При сравнении глубин меняется только число кандидатов для BGE.}
+\end{frame}
+
+\begin{frame}{Почему сохранили простой порядок}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+Проверка & Результат \\
+\midrule
+Адаптивная глубина & MiniLM: 0,63449 по правилу, 0,63502 при случайном расширении с тем же бюджетом. \\[0.7em]
+E5 поверх BM25F & \DenseGain\ на 1\,868 audit-запросах. \\[0.7em]
+E5 и BM25F поверх BGE & $-0{,}00015$ на 400 audit-запросах. \\
+\bottomrule
+\end{tabular}
+\hint{Адаптивное правило не показало выигрыша над случайным контролем. Выигрыш E5 к BM25F не перенёсся на смесь с BGE.}
+\end{frame}
+
+\begin{frame}{Семантический фрагмент проверили дважды}
+E5 выбирает фрагмент для второго прохода BGE. В контрольном варианте его выбирает лексика.
+\bigskip
+
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Выборка & Прирост & Парный 95\% интервал \\
+\midrule
+Пилот, 400 запросов & \PilotDelta & \PilotInterval \\
+Повтор, 1\,068 запросов & \ConfirmDelta & \ConfirmInterval \\
+\bottomrule
+\end{tabular}
+\bigskip
+
+\metricaccent{Эффект сменил знак.} Оба интервала включают ноль.
+\end{frame}
+
+\begin{frame}[plain]
+\vfill
+{\Huge\bfseries\color{blue}0,65008\par}
+\medskip
+Публичный nDCG@10 на Kaggle · сабмит № 59431720
+\bigskip
+
+Локальный audit · \DepthAll
+\hint{BGE на всех кандидатах. Два прогона на T4 и L4 дали побайтно одинаковый CSV.}
+\vfill
+\end{frame}
+
+\appendix
+\begin{frame}{Приложение. Парные интервалы к BM25F}
+\centering
+\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{../../reports/figures/audit-delta.png}
+\end{frame}
+\begin{frame}{Приложение. Полный audit и семантический пилот}
+\centering
+\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{../../reports/figures/retrieval-stages.png}
+\end{frame}
+\end{document}
