@@ -7,7 +7,7 @@
 
 ## Итоговое решение
 
-**BGE по всем кандидатам** набрал **0,65008 nDCG@10 на публичном Kaggle**, сабмит `59431720`. На локальном audit из 2 168 запросов результат **0,65442**. Повторные запуски на T4 и L4 дали одинаковый CSV из 63 546 строк. В репозитории есть [финальный лучший сабмит CSV](final_submission/FINAL_BEST_SUBMISSION.csv), [снимок кода прогона](submitted-bge/README.md), [финальный ноутбук](notebooks/bge-depth-l4.ipynb) и [эксперименты](notebooks/experiments/) и [слайды защиты в PDF](defense/defense.pdf).
+**BGE по всем кандидатам** набрал **0,65008 nDCG@10 на публичном Kaggle**, сабмит `59431720`. На локальном audit из 2 168 запросов результат **0,65442**. Повторные запуски на T4 и L4 дали одинаковый CSV из 63 546 строк. В репозитории есть [финальный лучший сабмит CSV](final_submission/FINAL_BEST_SUBMISSION.csv), [снимок кода прогона](submitted-bge/README.md), [единый ноутбук для защиты](notebooks/final-defense.ipynb) и [эксперименты](notebooks/experiments/) и [слайды защиты в PDF](defense/defense.pdf).
 
 | Эксперимент | Что получилось |
 |---|---|
