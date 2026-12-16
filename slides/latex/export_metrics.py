@@ -11,7 +11,7 @@ def read(name):
 
 
 def number(value, signed=False):
-    return format(value, '+.5f' if signed else '.5f').replace('.', ',').replace('-', '−')
+    return format(value, '+.5f' if signed else '.5f').replace('.', ',').replace('-', r'\ensuremath{-}')
 
 
 cpu = read('results-cpu')

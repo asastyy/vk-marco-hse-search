@@ -1,28 +1,31 @@
 \documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{etoolbox}
+\newbool{russian}
+\booltrue{russian}
+\usepackage{HSE-theme/beamerthemeHSE}
 \usepackage{fontspec}
-\IfFontExistsTF{DejaVu Sans}{\setmainfont{DejaVu Sans}\setsansfont{DejaVu Sans}}{\setmainfont{Arial}\setsansfont{Arial}}
+\setsansfont[Path=fonts/,BoldFont=HSESans-Bold.otf,ItalicFont=HSESans-Italic.otf]{HSESans-Regular.otf}
+\setmainfont[Path=fonts/,BoldFont=HSESans-Bold.otf,ItalicFont=HSESans-Italic.otf]{HSESans-Regular.otf}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \input{metrics.tex}
 \definecolor{ink}{HTML}{141417}
-\definecolor{blue}{HTML}{0057B8}
 \definecolor{muted}{HTML}{535462}
 \setbeamercolor{normal text}{fg=ink,bg=white}
-\setbeamercolor{frametitle}{fg=ink}
 \setbeamerfont{frametitle}{size=\Large,series=\bfseries}
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=10mm,text margin right=10mm}
-\newcommand{\metricaccent}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\metricaccent}[1]{\textcolor{HSEblue}{\textbf{#1}}}
 \newcommand{\hint}[1]{\par\smallskip{\small\color{muted}#1}}
+\title{Переранжирование веб-выдачи \mbox{VK MARCO}}
+\subtitle{Финальный проект по информационному поиску}
+\author{Анастасия Сергеева}
+\institute{Национальный исследовательский университет\\«Высшая школа экономики»}
+\date{Декабрь 2026}
 \begin{document}
 
 \begin{frame}[plain]
-\vfill
-{\Huge\bfseries Переранжирование\\ веб-выдачи VK MARCO\par}
-\bigskip
-Анастасия Сергеева · НИУ ВШЭ
-\hint{Финальный проект по информационному поиску}
-\vfill
+\titlepage
 \end{frame}
 
 \begin{frame}{Задача и проверка}
@@ -42,8 +45,7 @@ audit & 2\,168 & Локальное сравнение \\
 \end{frame}
 
 \begin{frame}{Что видит модель}
-{\large\bfseries BM25F $\rightarrow$ LambdaRank $\rightarrow$ BGE}
-\bigskip
+\framesubtitle{BM25F $\rightarrow$ LambdaRank $\rightarrow$ BGE}
 
 BM25F и признаки совпадений дают лексический порядок. В финальном варианте BGE оценивает \metricaccent{всех кандидатов}; лексический порядок разрешает равенства.
 \bigskip
@@ -100,9 +102,9 @@ E5 выбирает фрагмент для второго прохода BGE. �
 \metricaccent{Эффект сменил знак.} Оба интервала включают ноль.
 \end{frame}
 
-\begin{frame}[plain]
+\begin{frame}{Итоговый результат}
 \vfill
-{\Huge\bfseries\color{blue}0,65008\par}
+{\Huge\bfseries\color{HSEblue}0,65008\par}
 \medskip
 Публичный nDCG@10 на Kaggle · сабмит № 59431720
 \bigskip
