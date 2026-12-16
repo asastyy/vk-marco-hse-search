@@ -4,4 +4,4 @@
 
 SHA-256: `e131deac7e2c90d0fdcd835e3e3acd02141380d922a19676246a91db6b350d0d`.
 
-[Как воспроизвести этот CSV из исходных данных](../reproduction/submitted-bge/README.md).
+[Как воспроизвести этот CSV из исходных данных](../submitted-bge/README.md).
