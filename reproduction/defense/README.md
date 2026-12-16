@@ -1,17 +1,17 @@
 # Защита в LaTeX Beamer
 
-Основная часть рассчитана на 6 минут. Два графика из отчёта вынесены в приложение для вопросов. Таблицы на слайдах используют `metrics.tex`, который генерируется из JSON-отчётов экспериментов. PDF собирается без запуска моделей. [Открыть собранную презентацию](../defense.pdf).
+Основная часть рассчитана на 6 минут. Два графика из отчёта вынесены в приложение для вопросов. Таблицы на слайдах используют `metrics.tex`, который генерируется из JSON-отчётов экспериментов. PDF собирается без запуска моделей. [Открыть собранную презентацию](../../slides/defense.pdf).
 
 ## Сборка
 
-Из папки `slides/latex` выполните:
+Из папки `reproduction/defense` выполните:
 
 ```bash
 python3 export_metrics.py
-tectonic --outdir .. defense.tex
+tectonic --outdir ../../slides defense.tex
 ```
 
-Альтернатива — `xelatex -output-directory=.. defense.tex` дважды. Нужны Beamer и шрифт DejaVu Sans или Arial с кириллицей.
+Альтернатива — `xelatex -output-directory=../../slides defense.tex` дважды. Нужны Beamer и шрифт DejaVu Sans или Arial с кириллицей.
 
 ## Спич и маршрут по коду
 
