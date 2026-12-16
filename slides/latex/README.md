@@ -11,7 +11,7 @@ python3 export_metrics.py
 tectonic defense.tex
 ```
 
-Альтернатива — `xelatex defense.tex` дважды. Сборка использует официальный шаблон Beamer НИУ ВШЭ 2.1 и HSE Sans из папок `HSE-theme/` и `fonts/`. [Брендбук и оригинал шаблона](https://www.hse.ru/info/brandbook/#presentation).
+Альтернатива — `xelatex defense.tex` дважды. Нужны Beamer и шрифт DejaVu Sans или Arial с кириллицей.
 
 ## Хронометраж
 
